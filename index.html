@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DINZ INJECT FREE V2</title>
+    <!-- Tailwind CSS CDN untuk styling cepat dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome CDN untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Gaya dasar untuk latar belakang dan font */
+        body {
+            background-color: #1a1a2e; /* Latar belakang gelap */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden; /* Mencegah scroll saat menu digeser */
+            background-image: url('https://i.imgur.com/G4V8zD9.jpeg'); /* Contoh background game */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* Gaya untuk kontainer Mod Menu dengan efek Glassmorphism */
+        .mod-menu-container {
+            background: rgba(255, 255, 255, 0.1); /* Transparansi untuk efek glassmorphism */
+            backdrop-filter: blur(10px); /* Efek blur */
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37); /* Bayangan elegan */
+            width: 90%; /* Responsif untuk mobile */
+            max-width: 400px; /* Lebar maksimum untuk desktop */
+            padding: 20px;
+            color: #e0e0e0; /* Warna teks terang */
+            position: absolute; /* Penting untuk fitur drag */
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%); /* Posisi tengah awal */
+            cursor: grab; /* Kursor grab untuk indikasi bisa digeser */
+            z-index: 1000;
+            transition: transform 0.2s ease-out; /* Animasi saat drag berhenti */
+        }
+
+        /* Gaya header menu */
+        .mod-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Garis bawah tipis */
+        }
+        .mod-menu-header h2 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00d4ff; /* Warna aksen untuk judul */
+        }
+
+        /* Tombol tutup menu */
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #ff4d4d; /* Warna merah untuk tutup */
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .close-btn:hover {
+            color: #ff1a1a; /* Efek hover lebih merah */
+        }
+
+        /* Setiap item mod */
+        .mod-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05); /* Garis pemisah antar mod */
+        }
+        .mod-item:last-child {
+            border-bottom: none; /* Hapus garis bawah item terakhir */
+        }
+        .mod-label {
+            font-size: 1.1rem;
+        }
+
+        /* Desain toggle switch kustom */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 45px;
+            height: 25px;
+        }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            -webkit-transition: .4s;
+            transition: .4s;
+            border-radius: 25px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 19px;
+            width: 19px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            -webkit-transition: .4s;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background-color: #00d4ff; /* Warna aksen saat aktif */
+        }
+        input:focus + .slider {
+            box-shadow: 0 0 1px #00d4ff;
+        }
+        input:checked + .slider:before {
+            -webkit-transform: translateX(20px);
+            -ms-transform: translateX(20px);
+            transform: translateX(20px);
+        }
+    </style>
+</head>
+<body>
+    <div id="modMenu" class="mod-menu-container">
+        <div class="mod-menu-header" id="modMenuHeader">
+            <h2><i class="fas fa-gamepad mr-2"></i>DINZ INJECT FREE V2</h2>
+            <button class="close-btn" onclick="toggleMenu()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="mod-list">
+            <!-- Item Mod 1: Aimbot -->
+            <div class="mod-item">
+                <span class="mod-label">AIMBOT 30% [HEAD]</span>
+                <label class="switch">
+                    <input type="checkbox" id="aimbotToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <!-- Item Mod 2: Wallhack -->
+            <div class="mod-item">
+                <span class="mod-label">AIMLOCK 50% [BODY]</span>
+                <label class="switch">
+                    <input type="checkbox" id="wallhackToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <!-- Item Mod 3: Unlimited Ammo -->
+            <div class="mod-item">
+                <span class="mod-label">HEADLOCK 25% [HEAD]</span>
+                <label class="switch">
+                    <input type="checkbox" id="ammoToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <!-- Item Mod 4: Speed Hack -->
+            <div class="mod-item">
+                <span class="mod-label">BODYLOCK 25% [BODY]</span>
+                <label class="switch">
+                    <input type="checkbox" id="speedToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <!-- Item Mod 5: No Recoil -->
+            <div class="mod-item">
+                <span class="mod-label">AIMLOCK HEAD [HEAD]</span>
+                <label class="switch">
+                    <input type="checkbox" id="recoilToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <!-- Item Mod 6: Fly Hack -->
+            <div class="mod-item">
+                <span class="mod-label">DRAG HS 25%</span>
+                <label class="switch">
+                    <input type="checkbox" id="flyToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <!-- Item Mod 7: Telekill -->
+            <div class="mod-label"
+            <span class="mod-label"> ANTI BL</span>
+                <label class="switch">
+                    <input type="checkbox" id="telekillToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <!-- Item Mod 8: Anti-Ban Bypass -->
+            <div class="mod-item">
+                <span class="mod-label">Anti-Ban Bypass</span>
+                <label class="switch">
+                    <input type="checkbox" id="antiBanToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fungsionalitas Mod Menu agar bisa digeser (draggable)
+        let modMenu = document.getElementById('modMenu');
+        let modMenuHeader = document.getElementById('modMenuHeader');
+        let isDragging = false;
+        let offset = { x: 0, y: 0 };
+
+        // Event saat mouse ditekan pada header menu
+        modMenuHeader.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            offset = {
+                x: e.clientX - modMenu.getBoundingClientRect().left,
+                y: e.clientY - modMenu.getBoundingClientRect().top
+            };
+            modMenu.style.cursor = 'grabbing'; /* Mengubah kursor saat digeser */
+            modMenu.style.transition = 'none'; /* Matikan transisi saat menggeser */
+        });
+
+        // Event saat mouse digerakkan
+        document.addEventListener('mousemove', (e) => {
+            if (!isDragging) return; // Hentikan jika tidak dalam mode dragging
+            e.preventDefault(); // Mencegah perilaku default (misal: seleksi teks)
+
+            // Hitung posisi baru menu
+            let x = e.clientX - offset.x;
+            let y = e.clientY - offset.y;
+
+            // Pastikan menu tetap di dalam viewport
+            x = Math.max(0, Math.min(x, window.innerWidth - modMenu.offsetWidth));
+            y = Math.max(0, Math.min(y, window.innerHeight - modMenu.offsetHeight));
+
+            modMenu.style.left = x + 'px';
+            modMenu.style.top = y + 'px';
+        });
+
+        // Event saat mouse dilepas
+        document.addEventListener('mouseup', () => {
+            isDragging = false;
+            modMenu.style.cursor = 'grab'; /* Mengembalikan kursor normal */
+            modMenu.style.transition = 'transform 0.2s ease-out'; /* Aktifkan kembali transisi */
+        });
+
+        // Fungsionalitas untuk menyembunyikan/menampilkan menu
+        function toggleMenu() {
+            modMenu.style.display = modMenu.style.display === 'none' ? 'block' : 'none';
+        }
+
+        // Menambahkan event listener untuk setiap toggle switch (hanya fungsionalitas UI)
+        document.querySelectorAll('.mod-list input[type="checkbox"]').forEach(toggle => {
+            toggle.addEventListener('change', (event) => {
+                const modName = event.target.id.replace('Toggle', '');
+                const status = event.target.checked ? 'AKTIF' : 'NONAKTIF';
+                console.log(`Mod "${modName}" sekarang: ${status}`);
+                // Di lingkungan nyata, ini akan memicu fungsi modifikasi game yang sebenarnya.
+                // Untuk demo HTML ini, ini hanya mengubah status UI.
+            });
+        });
+    </script>
+</body>
+</html>
